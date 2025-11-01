@@ -29,7 +29,6 @@ class _AddCycleScreenState extends State<AddCycleScreen> {
   }
 
   void _submitForm() {
-    // [핵심] validate()가 true를 반환할 때만 (모든 검문소를 통과했을 때만) 코드가 실행됩니다.
     if (_formKey.currentState!.validate()) {
       final newCycle = Cycle()
         ..id = DateTime.now().millisecondsSinceEpoch.toString()
@@ -64,7 +63,6 @@ class _AddCycleScreenState extends State<AddCycleScreen> {
                 validator: (value) => (value == null || value.isEmpty) ? '이름을 입력해주세요.' : null,
               ),
               const SizedBox(height: 16),
-              // [핵심 수정] 나머지 모든 입력 칸과 검문소(validator)를 추가합니다.
               TextFormField(
                 controller: _tickerController,
                 decoration: const InputDecoration(labelText: '종목 티커 (예: TQQQ)'),
@@ -74,7 +72,10 @@ class _AddCycleScreenState extends State<AddCycleScreen> {
               const SizedBox(height: 16),
               TextFormField(
                 controller: _amountController,
-                decoration: const InputDecoration(labelText: '총 투자금'),
+                decoration: const InputDecoration(
+                  labelText: '총 투자금',
+                  suffixText: '원', // [핵심 수정] '원' 단위를 명확히 표시
+                ),
                 keyboardType: TextInputType.number,
                 validator: (value) => (value == null || double.tryParse(value) == null) ? '숫자만 입력해주세요.' : null,
               ),
@@ -94,6 +95,9 @@ class _AddCycleScreenState extends State<AddCycleScreen> {
               ),
               const SizedBox(height: 24),
               ElevatedButton(
+                style: ElevatedButton.styleFrom(
+                  padding: const EdgeInsets.symmetric(vertical: 16),
+                ),
                 onPressed: _submitForm,
                 child: const Text('사이클 생성하기'),
               ),
